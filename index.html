@@ -1,0 +1,1282 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="pt"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Relatório de Benchmarking — Empreendedorismo Ave&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@300;400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--teal-deep: <span class="Apple-converted-space">  </span>#00646E;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--teal-mid:<span class="Apple-converted-space">    </span>#00909E;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--teal-light:<span class="Apple-converted-space">  </span>#B2E0E4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--teal-pale: <span class="Apple-converted-space">  </span>#E8F6F7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--gold:<span class="Apple-converted-space">        </span>#C8922A;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--gold-light:<span class="Apple-converted-space">  </span>#F2DEB4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--slate: <span class="Apple-converted-space">      </span>#2B3A42;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--slate-mid: <span class="Apple-converted-space">  </span>#5A7080;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--slate-light: #D1DDE3;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--white: <span class="Apple-converted-space">      </span>#FFFFFF;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--off-white: <span class="Apple-converted-space">  </span>#F5F8F9;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text-body: <span class="Apple-converted-space">  </span>#2B3A42;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--border:<span class="Apple-converted-space">      </span>#C8D8DC;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>html { scroll-behavior: smooth; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.65;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-body);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--off-white);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── HERO ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 80px 60px 64px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero::before {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inset: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: radial-gradient(ellipse 70% 90% at 110% 50%, #00909E33 0%, transparent 65%),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>radial-gradient(ellipse 50% 60% at -10% 80%, #C8922A22 0%, transparent 60%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-inner { max-width: 860px; position: relative; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .18em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero h1 {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: clamp(32px, 5vw, 56px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.08;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero h1 em { font-style: italic; color: var(--teal-light); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-sub {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.7;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-meta {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-meta-item { }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-meta-item .val {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-light);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-meta-item .lbl {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .06em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── LAYOUT ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.container { max-width: 960px; margin: 0 auto; padding: 0 32px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── NAV PILLS ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-bar {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 100;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-bar ul {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>list-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-x: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 960px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-bar a {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 14px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .05em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 3px solid transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: color .2s, border-color .2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-bar a:hover { color: var(--teal-deep); border-bottom-color: var(--teal-mid); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── SECTION ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section { padding: 72px 0 48px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section + .section { border-top: 1px solid var(--border); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .18em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: clamp(24px, 3.5vw, 36px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.15;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── BENCHMARK CARDS ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.benchmark { margin-bottom: 64px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bench-header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 2px solid var(--teal-light);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bench-number {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 52px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 52px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bench-header-text { }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bench-tag {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .16em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bench-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bench-subtitle {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── 4-PANEL GRID ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel-grid {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 640px) { .panel-grid { grid-template-columns: 1fr; } }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 22px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel.full { grid-column: 1 / -1; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel-icon {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel-heading {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .12em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel-heading::before {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel p, .panel li {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.65;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-body);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel ul { padding-left: 18px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel li { margin-bottom: 6px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel.accent-gold { border-left: 4px solid var(--gold); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel.accent-teal { border-left: 4px solid var(--teal-mid); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel.accent-green { border-left: 4px solid #3D9E6E; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel.accent-red<span class="Apple-converted-space">  </span>{ border-left: 4px solid #C04040; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── CHALLENGE MAP INFOGRAPHIC ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.matrix-wrap {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-x: auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.matrix-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 17px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.matrix-table {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-collapse: collapse;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.matrix-table th {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 10px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .04em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.matrix-table th.bench-col {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.matrix-table td {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 9px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>vertical-align: middle;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.matrix-table tr:nth-child(even) td { background: var(--teal-pale); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.matrix-table td.check {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.dot {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── FINANCE CARDS ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.finance-grid {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: repeat(3, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 640px) { .finance-grid { grid-template-columns: 1fr 1fr; } }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.finance-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.finance-card .fc-icon { font-size: 22px; margin-bottom: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.finance-card .fc-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.finance-card .fc-desc { font-size: 12px; color: var(--slate-mid); line-height: 1.5; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── IMPLICATIONS ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.implications-list { counter-reset: impl; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.impl-item {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 20px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px dashed var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.impl-item:last-child { border-bottom: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.impl-num {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>counter-increment: impl;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 36px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 36px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal-pale);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--teal-light);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.impl-text strong {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.impl-text p { font-size: 13.5px; color: var(--text-body); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── CHALLENGE REVISED TABLE ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-row {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 16px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal-pale);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid var(--teal-light);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-num {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 16px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 640px) { .challenge-body { grid-template-columns: 1fr; } }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-col-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .1em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.challenge-col p { font-size: 13px; color: var(--text-body); line-height: 1.6; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── QUOTE CALLOUT ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.callout {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 28px 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 32px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.callout::after {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: '\201C';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>right: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: -10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 120px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: .25;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.callout p {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.45;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 700px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.callout-source {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .05em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── TAG BADGES ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tag {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 3px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .04em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tag-teal { background: var(--teal-pale); color: var(--teal-deep); border: 1px solid var(--teal-light); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tag-gold { background: var(--gold-light); color: #7A5000; border: 1px solid #DDB97A; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tag-slate { background: var(--slate-light); color: var(--slate); border: 1px solid #A9BEC8; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── FOOTER ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 64px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .04em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer strong { color: var(--teal-light); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── DIVIDER ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>hr.fancy {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(to right, transparent, var(--teal-mid), transparent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 48px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── LEARNING CHIPS ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.learning-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chip {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal-pale);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--teal-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 8px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--teal-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chip::before { content: '→'; font-weight: 700; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── HIGHLIGHT BOX ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.highlight-box {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-left: 4px solid var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--gold-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 0 8px 8px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 16px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 20px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--slate);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════════ HERO ═══════════════════════════════ --&gt;</p>
+<p class="p1">&lt;div class="hero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-label"&gt;Relatório de Síntese · Programa-Piloto AVE GLOBAL&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Benchmarking de&lt;br&gt;&lt;em&gt;Empreendedorismo Territorial&lt;/em&gt;&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="hero-sub"&gt;Análise comparada de cinco iniciativas europeias de promoção do ecossistema empreendedor, com implicações para a conceção do Programa-Piloto de Empreendedorismo de Nova Geração para o Território Ave.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-meta"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hero-meta-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="val"&gt;5&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="lbl"&gt;Benchmarks analisados&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hero-meta-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="val"&gt;7&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="lbl"&gt;Domínios de desafio&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hero-meta-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="val"&gt;4&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="lbl"&gt;Países representados&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hero-meta-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="val"&gt;6&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="lbl"&gt;Modelos de financiamento&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════════ NAV ════════════════════════════════ --&gt;</p>
+<p class="p1">&lt;nav class="nav-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#mapa"&gt;Mapa&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#b1"&gt;Sierra Norte&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#b2"&gt;León&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#b3"&gt;Preston&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#b4"&gt;Galiza&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#b5"&gt;Financiamento&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#implicacoes"&gt;Implicações&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#desafios"&gt;Desafios&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/ul&gt;</p>
+<p class="p1">&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════ MAPA RELACIONAL ════════════════════════ --&gt;</p>
+<p class="p1">&lt;section class="section" id="mapa"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Visão geral&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Relação entre Benchmarks e Domínios de Desafio&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="matrix-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="matrix-title"&gt;Cada benchmark foi selecionado pelo seu alinhamento com os desafios identificados na Oficina de Diagnóstico da Rede IN.AVE.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;table class="matrix-table"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th style="width:220px"&gt;Domínio de Desafio&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th class="bench-col"&gt;Sierra Norte&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th class="bench-col"&gt;León&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th class="bench-col"&gt;Preston&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th class="bench-col"&gt;Galiza&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th class="bench-col"&gt;Financiamento&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;&lt;strong&gt;D1.&lt;/strong&gt; Reconstruir Rede IN.AVE e Coesão Territorial&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;&lt;strong&gt;D2.&lt;/strong&gt; Reorientar o Financiamento&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;&lt;strong&gt;D3.&lt;/strong&gt; Desenvolver Novas Capacidades&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;&lt;strong&gt;D4.&lt;/strong&gt; Criar Novos Papéis de Intermediação&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;&lt;strong&gt;D5.&lt;/strong&gt; Construir Identidade e Marca Territorial&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;&lt;strong&gt;D6.&lt;/strong&gt; Promover Mudança Cultural (setorial → territorial)&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;&lt;strong&gt;D7.&lt;/strong&gt; Gerir Tensão Continuidade / Transformação&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;–&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="check"&gt;&lt;span class="dot"&gt;✓&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="callout"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;O diagnóstico identificou o "Quê" — os 7 domínios de desafio. A análise de benchmarking acrescenta sobretudo o "Como" necessário à operacionalização da abordagem prática.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="callout-source"&gt;Relatório de Benchmarking · SmartValue Consulting, 2026&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;hr class="fancy"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════ B1 — SIERRA NORTE ══════════════════════ --&gt;</p>
+<p class="p1">&lt;section class="section" id="b1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Benchmark 1 · Madrid, Espanha&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Estratégia de Impulso Ecosistema Emprendedor Sierra Norte&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="benchmark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bench-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-number"&gt;1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-header-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-tag"&gt;Promotor · Consejería de Economía, Hacienda y Empleo (Comunidad de Madrid) · Impact Hub Madrid&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-title"&gt;Sierra Norte: Fuente de Vida&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-subtitle"&gt;Estruturação de ecossistema empreendedor com base na mutualidade urbana-rural (biorregional) como fonte de inovação e prosperidade&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-bottom:16px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D1 · Rede&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D3 · Capacidades&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D4 · Intermediação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D5 · Marca&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D6 · Cultura&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D7 · Transformação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-teal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Contexto de Implementação&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;A Sierra Norte de Madrid enfrenta desafios estruturais de ruralidade combinados com a pressão da proximidade metropolitana. A estratégia propõe passar de uma zona dependente de ajudas externas para um espaço de oportunidade e parceiro estratégico da área metropolitana, através de um modelo de &lt;strong&gt;simbiose urbana-rural baseado no empreendedorismo&lt;/strong&gt;. A arquitetura assenta em dois motores complementares: &lt;em&gt;empreendedorismo vital&lt;/em&gt; (que garante a vitalidade interna do território) e &lt;em&gt;empreendedorismo inovador&lt;/em&gt; (bioeconomia, novas tecnologias, gestão territorial avançada).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-teal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Operacionalização&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O modelo utilizou um enquadramento de &lt;strong&gt;oito dimensões&lt;/strong&gt; (Nutrir a Vida, Habitat Resiliente, Energia e Circularidade, Bem-Estar, Infraestruturas, Cultura e Identidade, Conhecimento, Governança e Financiamento) que avaliam a vitalidade, viabilidade e capacidade de evolução do ecossistema. O processo estruturou-se em &lt;strong&gt;5 pontos de acupuntura&lt;/strong&gt;:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul style="margin-top:8px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Descobrir (mapeamento e delimitação)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Inspirar (narrativa e grupo promotor)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Conectar (espaços e plataformas)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Habilitar (capacitação e incubação)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Consolidar (Living Labs, monitorização)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="margin-top:8px"&gt;Resultou ainda na criação da &lt;strong&gt;Marca Territorial "Sierra Norte: Fuente de Vida"&lt;/strong&gt;, ancorada nos ativos de ar, água, alimentação, saber local e potencial energético.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-green"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Fatores Críticos de Sucesso&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Orientação para &lt;strong&gt;possibilidades futuras&lt;/strong&gt;, em vez da resolução de falhas de mercado&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Ecossistema tratado como &lt;strong&gt;sistema vivo&lt;/strong&gt;, não como portfólio de serviços&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Abordagem &lt;strong&gt;integrativa&lt;/strong&gt;: abrangência de atores (grandes empresas, startups, academia, sector público)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Superação do &lt;strong&gt;individualismo empreendedor&lt;/strong&gt; através de estruturas coletivas&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Foco na &lt;strong&gt;transição sociotécnica&lt;/strong&gt;, não apenas tecnológica&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Trabalho a partir da &lt;strong&gt;essência e vocação&lt;/strong&gt; do território&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-gold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Principais Aprendizagens para o Ave&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;strong&gt;Ligação à vocação do território&lt;/strong&gt; — o ecossistema não pode assentar apenas em dimensões económicas; a identidade e cultura territorial devem fundá-lo&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;strong&gt;Processos integrativos como alavanca&lt;/strong&gt; — conectar diferentes formas de capital (natural, social, financeiro, cultural) é essencial para gerar e fazer circular valor&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;strong&gt;Superar o "business as usual"&lt;/strong&gt; — mudanças necessárias ao nível da governação, cultura organizacional e modelos de financiamento&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;strong&gt;"Contrato Justo" com o Território&lt;/strong&gt; — os empreendedores devem responsabilizar-se pela saúde dos sistemas locais que os sustentam&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="highlight-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>🔗 &lt;strong&gt;Conexão com o Ave:&lt;/strong&gt; A evolução da Rede IN.AVE não deve replicar o modelo anterior, mas nascer de um mapeamento sistémico dos ativos, capitais e "pontos de acupuntura" específicos de cada sub-zona do território (zonas de baixa, média e alta densidade).</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;hr class="fancy"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════ B2 — LEÓN ══════════════════════════════ --&gt;</p>
+<p class="p1">&lt;section class="section" id="b2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Benchmark 2 · León, Espanha&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Aulas del Território León: Aula Provincial de Emprendimiento Innovador&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="benchmark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bench-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-number"&gt;2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-header-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-tag"&gt;Promotor · Diputación de León · Impact Hub · Universidade de León · Fundación Caja Rural · ICE&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-title"&gt;Empreendedorismo enraizado nos desafios reais do território&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-subtitle"&gt;Transformação local de base empreendedora, a partir do conhecimento coletivo do território e dos seus desafios específicos&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-bottom:16px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D1 · Rede&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D2 · Financiamento&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D3 · Capacidades&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D4 · Intermediação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D6 · Cultura&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Mini infographic: 5 fases --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:24px 28px;margin-bottom:20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel-heading" style="margin-bottom:16px"&gt;5 Fases do Processo&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex;gap:0;align-items:stretch;overflow-x:auto;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1;min-width:110px;background:var(--teal-deep);color:var(--white);padding:16px 12px;border-radius:8px 0 0 8px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:20px;margin-bottom:6px"&gt;🗺️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;letter-spacing:.05em"&gt;FASE 1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:12px;margin-top:4px;line-height:1.4"&gt;Mapeamento e análise do território&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width:1px;background:var(--white)"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1;min-width:110px;background:#00717D;color:var(--white);padding:16px 12px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:20px;margin-bottom:6px"&gt;🎯&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;letter-spacing:.05em"&gt;FASE 2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:12px;margin-top:4px;line-height:1.4"&gt;Estabelecimento de 23 Desafios Empreendedores&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width:1px;background:var(--white)"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1;min-width:110px;background:#00909E;color:var(--white);padding:16px 12px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:20px;margin-bottom:6px"&gt;📣&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;letter-spacing:.05em"&gt;FASE 3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:12px;margin-top:4px;line-height:1.4"&gt;Ativação do Talento Empreendedor Local&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width:1px;background:var(--white)"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1;min-width:110px;background:#40A8B4;color:var(--white);padding:16px 12px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:20px;margin-bottom:6px"&gt;💡&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;letter-spacing:.05em"&gt;FASE 4&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:12px;margin-top:4px;line-height:1.4"&gt;Oficinas de Ideação (Design Thinking)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="width:1px;background:var(--white)"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1;min-width:110px;background:#B2E0E4;color:var(--teal-deep);padding:16px 12px;border-radius:0 8px 8px 0;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:20px;margin-bottom:6px"&gt;🚀&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;letter-spacing:.05em"&gt;FASE 5&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:12px;margin-top:4px;line-height:1.4"&gt;Desenvolvimento e Validação de Projetos&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-top:16px;display:flex;gap:24px;flex-wrap:wrap;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size:12px;color:var(--slate-mid)"&gt;⚡ &lt;strong&gt;5 zonas territoriais&lt;/strong&gt; de intervenção&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size:12px;color:var(--slate-mid)"&gt;👥 &lt;strong&gt;~15 participantes&lt;/strong&gt; por oficina&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size:12px;color:var(--slate-mid)"&gt;⏱️ &lt;strong&gt;3 meses&lt;/strong&gt; (Out 2024 – Jan 2025)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size:12px;color:var(--slate-mid)"&gt;💶 &lt;strong&gt;5.000€&lt;/strong&gt; de apoio por oficina&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-teal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Contexto e Operacionalização&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Resposta à desertificação populacional e à falta de diversificação económica dos territórios rurais de León. Em vez de importar modelos externos, partiu das &lt;strong&gt;capacidades e potencial próprios de cada sub-território&lt;/strong&gt;. Cinco zonas definiram 23 desafios reais — de resina reciclável a blockchain para produtos agrícolas, de sumidouros de carbono a novas oportunidades para nómadas digitais. As antigas escolas e espaços públicos foram convertidos em nós de inovação local. Os empreendedores trabalharam em formato colaborativo, integrando capital tecnológico, social, ambiental, cultural e económico.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-green"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Fatores Críticos de Sucesso / Insucesso&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong style="color:#3D9E6E"&gt;Sucesso:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul style="margin-bottom:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Mudança de foco: dos &lt;strong&gt;problemas para o potencial&lt;/strong&gt; do ecossistema&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Valorização dos relacionamentos de mutualidade entre agentes e território&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Níveis de interconexão acrescidos (empreendedores, instituições, financiadores, comunidade)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong style="color:#C04040"&gt;Insucesso:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Por falta de financiamento adequado, &lt;strong&gt;apenas 2 dos muitos projetos&lt;/strong&gt; idealizados completaram o ciclo de aceleração&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Alerta para a necessidade de &lt;strong&gt;mecanismos financeiros por fases&lt;/strong&gt; e de horizonte médio/longo prazo&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="learning-chips"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Diagnóstico abrangente e sistémico como ponto de partida&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Modelo distribuído de iniciativas locais&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Empreendedorismo colaborativo e regenerativo&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="highlight-box" style="margin-top:20px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>🔗 &lt;strong&gt;Conexão com o Ave:&lt;/strong&gt; A aprendizagem de León — excelente ideação coletiva comprometida pela ausência de financiamento de transição — deve servir de alerta direto para o Desafio 7 (gestão da tensão entre continuidade e transformação).</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;hr class="fancy"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════ B3 — PRESTON ═══════════════════════════ --&gt;</p>
+<p class="p1">&lt;section class="section" id="b3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Benchmark 3 · Preston, Reino Unido&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Community Wealth Building — O Modelo de Preston&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="benchmark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bench-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-number"&gt;3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-header-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-tag"&gt;Promotor · Preston City Council · CLES — Centre for Local Economic Strategies&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-title"&gt;Construção de riqueza comunitária através de uma economia mais democrática e localista&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-subtitle"&gt;Resposta à desindustrialização e ao fracasso do modelo "trickle-down" — focando a riqueza já existente no território&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-bottom:16px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D1 · Rede&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D2 · Financiamento&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D4 · Intermediação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D6 · Cultura&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D7 · Transformação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 5 Pilares infographic --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:24px 28px;margin-bottom:20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel-heading" style="margin-bottom:16px"&gt;Os 5 Pilares do Modelo de Preston&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:8px;padding:14px 10px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:24px;margin-bottom:8px"&gt;🛒&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:var(--teal-deep);line-height:1.3"&gt;Contratação Pública Progressiva&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:var(--slate-mid);margin-top:6px"&gt;+£74M retidos em Preston&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:8px;padding:14px 10px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:24px;margin-bottom:8px"&gt;🤝&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:var(--teal-deep);line-height:1.3"&gt;Propriedade Plural da Economia&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:var(--slate-mid);margin-top:6px"&gt;Cooperativas e empresas sociais&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:8px;padding:14px 10px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:24px;margin-bottom:8px"&gt;⚖️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:var(--teal-deep);line-height:1.3"&gt;Trabalho Justo&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:var(--slate-mid);margin-top:6px"&gt;1ª autarquia do Norte de Inglaterra acreditada pela Living Wage Foundation&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:8px;padding:14px 10px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:24px;margin-bottom:8px"&gt;🏦&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:var(--teal-deep);line-height:1.3"&gt;Poder Financeiro ao Serviço do Local&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:var(--slate-mid);margin-top:6px"&gt;Fundos de pensões, bancos regionais&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:8px;padding:14px 10px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:24px;margin-bottom:8px"&gt;🏛️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:var(--teal-deep);line-height:1.3"&gt;Uso Social de Terras e Ativos&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:var(--slate-mid);margin-top:6px"&gt;Mercado municipal, habitação acessível&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-teal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Contexto e Operacionalização&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Em 2011, Preston estava entre os 20% mais desfavorecidos do Reino Unido, com disparidade de 16 anos na esperança de vida entre bairros. O colapso do projeto Tithebarn (£700M dependentes de investimento externo) foi o catalisador para procurar uma alternativa centrada na riqueza já existente no território. O papel das &lt;strong&gt;Instituições Âncora&lt;/strong&gt; é central: Câmaras, hospitais, universidades e associações de habitação, com grandes orçamentos, que têm incentivo para não sair da região, redirecionaram progressivamente as suas compras para fornecedores locais — PME, cooperativas e empresas sociais.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-green"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Fatores Críticos de Sucesso / Riscos&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong style="color:#3D9E6E"&gt;Sucesso:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul style="margin-bottom:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;strong&gt;Liderança política com visão&lt;/strong&gt; para desafiar a ortodoxia económica&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Criação do &lt;em&gt;Preston Procurement Practitioners Group&lt;/em&gt; — partilha de dados e alinhamento de estratégias&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Decisões &lt;strong&gt;baseadas em evidências&lt;/strong&gt; (análise de "fuga de capital")&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Abordagem &lt;strong&gt;à medida&lt;/strong&gt;, adaptada à realidade local&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong style="color:#C04040"&gt;Riscos:&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Vulnerabilidade a flutuações económicas globais&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Resistência burocrática à mudança nas instituições&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Risco de simplificação mediática ("solução rápida")&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Dependência de colaboração contínua entre lideranças âncora&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="learning-chips"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Instituições Âncora como alavanca subutilizada&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Contratação pública progressiva para reter riqueza local&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Modelos de propriedade mais democráticos&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Financiamento local e comunitário&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="highlight-box" style="margin-top:20px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>🔗 &lt;strong&gt;Conexão com o Ave:&lt;/strong&gt; Os Municípios da CIM do Ave, as IPSS, Escolas Profissionais e Centros de Inovação já gastam, empregam e possuem ativos no território — a questão é se esse poder de compra fica no Ave ou sai da sub-região. A contratação pública progressiva é uma alavanca concreta e imediata.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;hr class="fancy"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════ B4 — GALIZA ════════════════════════════ --&gt;</p>
+<p class="p1">&lt;section class="section" id="b4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Benchmark 4 · Galiza, Espanha&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Curso "Desenvolvemento Local Sostible e Innovador"&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="benchmark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bench-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-number"&gt;4&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-header-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-tag"&gt;Promotor · EGAP — Escola Galega de Administración Pública (Xunta da Galicia)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-title"&gt;Formação transformadora para agentes de desenvolvimento local&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-subtitle"&gt;Capacitar os próprios agentes públicos — e não apenas os empreendedores — para liderar processos de inovação territorial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-bottom:16px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D1 · Rede&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D3 · Capacidades&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D4 · Intermediação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D6 · Cultura&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D7 · Transformação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Agendas de Transição mini-infographic --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:24px 28px;margin-bottom:20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel-heading" style="margin-bottom:14px"&gt;Agendas de Transição-Chave — Matriz de Oportunidades&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="border-radius:8px;background:#E8F5EE;border:1px solid #9ED4B8;padding:14px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:22px;margin-bottom:6px"&gt;⚡&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:#1A6B3A"&gt;ENERGÉTICA&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:#2B5A40;margin-top:4px;line-height:1.4"&gt;Solar, eólica, biomassa, circularidade energética&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="border-radius:8px;background:#E8F5EE;border:1px solid #9ED4B8;padding:14px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:22px;margin-bottom:6px"&gt;♻️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:#1A6B3A"&gt;CIRCULAR&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:#2B5A40;margin-top:4px;line-height:1.4"&gt;Resíduos como matéria-prima, emprego local&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="border-radius:8px;background:#E8F5EE;border:1px solid #9ED4B8;padding:14px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:22px;margin-bottom:6px"&gt;🌾&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:#1A6B3A"&gt;AGROALIMENTAR&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:#2B5A40;margin-top:4px;line-height:1.4"&gt;Solos vivos, autonomia produtiva, qualidade&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="border-radius:8px;background:#E8F5EE;border:1px solid #9ED4B8;padding:14px;text-align:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:22px;margin-bottom:6px"&gt;🌿&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;font-weight:700;color:#1A6B3A"&gt;SERVIÇOS ECOSSISTÉMICOS&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;color:#2B5A40;margin-top:4px;line-height:1.4"&gt;Sumidouros carbono, biodiversidade, água&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="font-size:12px;color:var(--slate-mid);margin-top:12px"&gt;As Agendas de Transição Territorializadas são o critério operacional que distingue transformação genuína de continuidade disfarçada de inovação.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-teal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Contexto e Operacionalização&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Formato híbrido de 7 sessões (24h totais) ao longo de 6 semanas (Abril–Maio 2025), com 15 participantes — &lt;strong&gt;agentes de desenvolvimento local e agentes públicos&lt;/strong&gt;, não empreendedores individuais. A premissa central: estamos num &lt;em&gt;ponto de inflexão&lt;/em&gt; para as economias locais em que as grandes transições exigem mobilização de atores em cada território. O processo percorreu 5 passos:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul style="margin-top:8px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Compreender e trabalhar à escala do lugar&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Descobrir a essência e potencial do lugar&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Cultivar rede de relações (grupo transformador)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Promover projetos policêntricos integradores&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Desenvolver estruturas e laboratórios de transformação&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="panel accent-green"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel-heading"&gt;Fatores Críticos de Sucesso&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;A existência prévia de &lt;strong&gt;Agendas de Transição&lt;/strong&gt; territorializadas foi essencial para traduzir aprendizagens em projetos reais&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Abordagem &lt;strong&gt;"place-sourced"&lt;/strong&gt; (de origem local) vs. meramente local: não replicação de modelos externos&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Mudança de papel: de &lt;strong&gt;gestores de candidaturas&lt;/strong&gt; para &lt;strong&gt;orquestradores de processos colaborativos&lt;/strong&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;Os participantes saíram a repensar projetos individuais como &lt;strong&gt;instrumentos de vitalização do ecossistema local&lt;/strong&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="learning-chips"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Capacitação dos agentes da rede antes dos empreendedores&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Agendas de Transição como pré-requisito operacional&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Papel de "Orquestrador" territorial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chip"&gt;Capacidade de "sensing", integração e adaptação coletiva&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="highlight-box" style="margin-top:20px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>🔗 &lt;strong&gt;Conexão com o Ave:&lt;/strong&gt; O D6 (mudança cultural de setorial para territorial) e o D3 (desenvolvimento de capacidades) indicam que a prioridade de capacitação deve começar pelos agentes da Rede IN.AVE — especialmente os agentes públicos, pelo seu papel na dinamização das Agendas de Transição.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;hr class="fancy"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════ B5 — FINANCIAMENTO ═════════════════════ --&gt;</p>
+<p class="p1">&lt;section class="section" id="b5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Benchmark 5 · Europa / Internacional&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Modelos Alternativos de Financiamento&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="benchmark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bench-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-number"&gt;5&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bench-header-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-tag"&gt;Promotores · Vários (Públicos e Privados)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-title"&gt;Financiamento localizado, paciente, orientado para o impacto&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bench-subtitle"&gt;Modelos que complementam ou substituem o financiamento tradicional, garantindo que o capital circule a nível local em vez de extrair valor das comunidades&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-bottom:16px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D2 · Financiamento&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D3 · Capacidades&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-teal"&gt;D7 · Transformação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="finance-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="finance-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-icon"&gt;🔀&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-name"&gt;Blended Finance&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-desc"&gt;Combina capital público, privado e filantrópico. Usa capital concessionário para absorver risco inicial, tornando projetos atrativos ao investimento privado. Útil para inovação social, desenvolvimento territorial e transição ecológica.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="finance-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-icon"&gt;🏘️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-name"&gt;CDFI — Instituições Financeiras de Desenvolvimento Comunitário&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-desc"&gt;Organizações financeiras com missão social explícita, que servem comunidades e empreendedores sem acesso ao sistema bancário convencional. Incluem microcrédito, empréstimos pacientes e apoio técnico integrado.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="finance-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-icon"&gt;👥&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-name"&gt;Financiamento Colaborativo&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-desc"&gt;Crowdfunding de recompensa, doação, capital ("equity"), empréstimo ("crowdlending"), matchfunding e quadratic funding. Plataformas: PPL (PT), Go Parity, Goteo, Republic.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="finance-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-icon"&gt;🌱&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-name"&gt;Financiamento Sistémico e Regenerativo&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-desc"&gt;Capital paciente orientado para a regeneração ativa de sistemas sociais, ecológicos e económicos. Horizonte de longo prazo. Co-criação com comunidades. Ex: Bioregional Financing Facilities (BFF), Commonland.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="finance-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-icon"&gt;🏛️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-name"&gt;Banca Ética e Cooperativa&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-desc"&gt;Missão social explícita, transparência total sobre destino dos depósitos, critérios de exclusão e inclusão positiva. Ex: Triodos Bank, Fiare Banca Etica, Crédit Coopératif.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="finance-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-icon"&gt;🌍&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-name"&gt;Microcrédito&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="fc-desc"&gt;Empréstimos de 500€ a 25.000€ a micro-empreendedores sem acesso ao crédito convencional. Apoio técnico integrado. Ex: Programa Nacional de Microcrédito (IEFP &amp; CASES), European Microfinance Network.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="highlight-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>🔗 &lt;strong&gt;Conexão com o Ave:&lt;/strong&gt; O catálogo apresentado responde diretamente ao D2 (reorientar o financiamento) e ao D7 (gestão da transição). Exige instrumentos concretos — não apenas "vontade de mudar" — para evitar o risco de que iniciativas válidas morram entre a ideação e a validação, como aconteceu em León.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;hr class="fancy"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════ IMPLICAÇÕES ════════════════════════════ --&gt;</p>
+<p class="p1">&lt;section class="section" id="implicacoes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Síntese Final&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Principais Implicações para o Ecossistema do Ave&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="implications-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="impl-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-num"&gt;1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;A Rede IN.AVE tem de ser redesenhada a partir do território — não apenas reativada&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O caso da Sierra Norte mostra que um ecossistema eficaz nasce de um mapeamento sistémico (vitalidade, viabilidade, evolução) que parte da essência do território antes de desenhar estruturas. A IN.AVE 2.0 deve resultar de um exercício equivalente por sub-zona, com as instituições âncora como nós estruturantes.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="impl-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-num"&gt;2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;As Instituições Âncora são uma alavanca subutilizada e imediatamente acionável&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Municípios, IPSS, Escolas Profissionais e Centros de Inovação já gastam, empregam e possuem ativos no território. A adoção de contratação pública progressiva pelos Municípios da CIM do Ave geraria resultados visíveis com menor dependência de financiamento externo.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="impl-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-num"&gt;3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;O financiamento territorial exige instrumentos concretos, não apenas "vontade de mudar"&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O catálogo de Modelos Alternativos de Financiamento é operacionalizável. A lição de León — projetos válidos sem financiamento de transição — deve alertar para a necessidade de uma arquitetura por fases de maturidade dos projetos, do D2 ao D7.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="impl-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-num"&gt;4&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;Os novos papéis de intermediação têm modelos de referência testados&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O "broker territorial" do diagnóstico do Ave tem similitudes com o "Orquestrador" da Galiza e os "pontos de acupuntura" da Sierra Norte: um agente que mapeia, conecta capitais e ativa projetos — não que presta serviços-padrão. Este é um dos desafios com maior retorno de aprendizagem direta.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="impl-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-num"&gt;5&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;A Marca Territorial do Ave deve ter ancoragem real nos agentes locais&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;A marca "Sierra Norte: Fuente de Vida" foi resultado de um processo de mobilização coletiva ancorado na vocação do território. Para o Ave — em processo de lançamento de marca — o trabalho de alinhamento entre desafios empreendedores e marca é crítico para evitar uma "narrativa vazia".&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="impl-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-num"&gt;6&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;A mudança cultural exige formação dirigida primeiro aos agentes da rede, não só aos empreendedores&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O curso da Galiza assumiu como público-alvo os próprios agentes de desenvolvimento local, que "desaprenderam" o apoio a iniciativas isoladas para pensar em Agendas de Transição territorializadas. A prioridade de capacitação no Ave deve começar pelos agentes da Rede IN.AVE.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="impl-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-num"&gt;7&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="impl-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;As Agendas de Transição do Ave são um pré-requisito — não um detalhe posterior&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Sierra Norte, León e Galiza mostram que são precisamente as Agendas de Transição Territorializadas (energética, circular, agroalimentar, ecossistémica) o critério que operacionaliza a distinção entre transformação genuína e continuidade disfarçada de inovação — gerindo as tensões do D7.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;hr class="fancy"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ═══════════════════════════ DESAFIOS REVISTOS ══════════════════════ --&gt;</p>
+<p class="p1">&lt;section class="section" id="desafios"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Quadro Revisto&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-title"&gt;Domínios de Desafio — Versão Atualizada pelo Benchmarking&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p style="margin-bottom:28px;color:var(--slate-mid)"&gt;Três domínios sofreram &lt;strong&gt;reformulação mais completa&lt;/strong&gt; (D2, D3 e D6, cuja descrição original estava incompleta ou demasiado estreita). Nos restantes quatro (D1, D4, D5 e D7), a descrição original foi &lt;strong&gt;ajustada e enriquecida&lt;/strong&gt; com consistência operacional.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="challenge-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-num"&gt;D1&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-name"&gt;Reconstruir a Rede IN.AVE e a Coesão Institucional&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Foco inicial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Construir um novo modelo de articulação supramunicipal, com governança robusta e papéis claros.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Nova descrição (enriquecida)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O desaparecimento da Rede IN.AVE deixou um vazio estrutural que nenhum agente isolado consegue preencher. O desafio não é reativar uma rede, mas &lt;strong&gt;construir um novo modelo supramunicipal&lt;/strong&gt; assente numa coordenação de topo e num mapeamento diferenciado por sub-território, com as instituições âncora locais (Municípios, Associações, Instituições de Ensino, IPSS) como nós estruturantes da governação.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="challenge-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-num"&gt;D2&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-name"&gt;Reorientar o Financiamento: de lógicas externas para lógicas territoriais&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-gold" style="margin-left:auto;flex-shrink:0"&gt;Reformulado&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Foco inicial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Alterar a lógica de financiamento — de programas/categorias genéricas para mecanismos bottom-up, supramunicipais e flexíveis.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Nova descrição (reformulada)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O sistema financia por programas genéricos, não por necessidades reais do território — e parte da riqueza gerada localmente sai do Ave. A transição exige atuar em &lt;strong&gt;três frentes&lt;/strong&gt;: (i) mecanismos supramunicipais com lógica bottom-up; (ii) reorientar o poder de compra das instituições âncora para reter riqueza; (iii) arquitetura de financiamento por fases de maturidade dos projetos.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="challenge-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-num"&gt;D3&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-name"&gt;Desenvolver Novas Capacidades nos Agentes e nos Empreendedores&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-gold" style="margin-left:auto;flex-shrink:0"&gt;Reformulado&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Foco inicial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Duplo gap: agentes com competências desadequadas para o novo modelo; e empreendedores sem literacia financeira e de gestão.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Nova descrição (reformulada)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Há um duplo gap de competências, mas colmatá-lo não passa por mais formação genérica. Exige-se &lt;strong&gt;mudança de papel dos agentes&lt;/strong&gt; (de gestores de candidaturas para orquestradores de processos colaborativos), capacitação ancorada em Agendas de Transição temáticas próprias do território, e formatos aplicados a projetos reais, por sub-zona — não por critérios de elegibilidade externos.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="challenge-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-num"&gt;D4&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-name"&gt;Criar Novos Papéis de Intermediação Territorial&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Foco inicial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Falta quem faça a ponte entre ativos locais e oportunidades — brokers, curadores, facilitadores.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Nova descrição (enriquecida)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O ecossistema não tem quem faça a ponte entre ativos locais e oportunidades, entre academia e tecido empresarial, entre rural e urbano. A emergência de figuras — novos perfis dedicados (brokers territoriais, curadores, facilitadores de cadeias de valor) ou funções assumidas por instituições âncora — deve seguir um &lt;strong&gt;processo estruturado de identificação dos pontos de maior potencial de alavancagem&lt;/strong&gt;, não uma criação dispersa.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="challenge-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-num"&gt;D5&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-name"&gt;Construir uma Identidade e Marca Territorial Reconhecível&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Foco inicial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;A Marca AVE existe como potencial mas não está afirmada; é preciso trabalho deliberado de narrativa e posicionamento.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Nova descrição (enriquecida)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;A Marca AVE existe como potencial mas não está afirmada nem dentro nem fora do território. Avançar para o reconhecimento do Ave como referência em empreendedorismo territorial exige trabalho deliberado de narrativa e posicionamento &lt;strong&gt;ancorado nos ativos e na vocação do território&lt;/strong&gt;. Sem identidade coletiva forte, a visão do "território de fazedores" permanecerá uma aspiração sem ancoragem.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="challenge-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-num"&gt;D6&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-name"&gt;Promover uma Mudança Cultural: da mentalidade setorial para a territorial&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="tag tag-gold" style="margin-left:auto;flex-shrink:0"&gt;Reformulado&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Foco inicial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Sair dos silos (município/setor/programa) para trabalhar em rede; colaboração urbano-rural; experimentação sem medo de fracasso.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Nova descrição (reformulada)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;O ecossistema opera em silos. A transição exige mudança em direção ao trabalho em rede e à colaboração urbano-rural — mas esta mudança &lt;strong&gt;não se decreta por via discursiva&lt;/strong&gt;. Concretiza-se através de instrumentos estruturais: diversificação de modelos de propriedade (cooperativas, empresas sociais, municipal), superação do individualismo empreendedor, e adoção de um &lt;em&gt;"contrato justo com o território"&lt;/em&gt; que responsabilize empreendedores e agentes pela saúde do sistema local.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="challenge-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-num"&gt;D7&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="challenge-name"&gt;Gerir a Tensão entre Continuidade e Transformação&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="challenge-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Foco inicial&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Garantir que as inovações não se limitam a reparar o sistema existente.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="challenge-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="challenge-col-label"&gt;Nova descrição (enriquecida)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;As inovações não se devem limitar a reparar o sistema existente, mas abrir genuinamente caminho ao padrão emergente. Laboratórios Comunitários, Missões Territoriais, programas tipo "ERASMUS Made in AVE" e as Agendas de Transição como &lt;strong&gt;critério operacional para distinguir transformação de continuidade&lt;/strong&gt;. Monitorizar ativamente os riscos típicos: dependência de colaboração contínua entre lideranças, reducionismo mediático e resistência burocrática.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="callout" style="margin-top:40px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;As Agendas de Transição Territorializadas passam a ser um pré-requisito operacional — e não um detalhe posterior — para o desenho do Programa-Piloto de Empreendedorismo de Nova Geração para o Território Ave.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="callout-source"&gt;Síntese das Implicações do Benchmarking&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;&lt;!-- /container --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Relatório de Síntese — Benchmarking &lt;strong&gt;"Empreendedorismo de Nova Geração para a Mobilização do Território Ave"&lt;/strong&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Baseado no Relatório de Benchmarking · SmartValue Consulting · Comunidade Intermunicipal do Ave · Projeto AVE GLOBAL · 2026</p>
+<p class="p1">&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
